@@ -1,45 +1,74 @@
 package br.com.senaisp.bauru.projeto_integrador.models;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "aluno")
 public class Aluno {
 
-	private int id;
-	private int unidade_escolar;
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long id;
+	
+	@ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "idunidade_escolar", nullable = false)
+	private UnidadeEscolar unidadeEscolar;
+	
+	@Column(nullable = false)
 	private String nome;
+	
+	@Column(nullable = false)
 	private String usuario;
+	
+	@Column(nullable = false)
 	private String email;
+	
+	@Column(nullable = false)
 	private String senha;
-	private String url_foto_perfil;
+	
+	@Column(name = "url_foto")
+	private String urlFoto;
+	
+	@Column(nullable = false)
 	private Boolean ativo;
 	
 	public Aluno() {
 	}
 	
 	//constructor
-	public Aluno(int id, int unidade_escolar, String nome, String usuario, 
-			String email, String senha, String url_foto_perfil, Boolean ativo) {
+	public Aluno(Long id, UnidadeEscolar unidadeEscolar, String nome, String usuario, 
+			String email, String senha, String urlFoto, Boolean ativo) {
 		this.id = id;
-		this.unidade_escolar = unidade_escolar;
+		this.unidadeEscolar = unidadeEscolar;
 		this.nome = nome;
 		this.usuario = usuario;
 		this.email = email;
 		this.senha = senha;
-		this.url_foto_perfil = url_foto_perfil;
+		this.urlFoto = urlFoto;
 	}
 
-	public int getId() {
+	public Long getId() {
 		return id;
 	}
 
-	public void setId(int id) {
+	public void setId(Long id) {
 		this.id = id;
 	}
 
-	public int getUnidade_escolar() {
-		return unidade_escolar;
+	public UnidadeEscolar getUnidadeEscolar() {
+		return unidadeEscolar;
 	}
 
-	public void setUnidade_escolar(int unidade_escolar) {
-		this.unidade_escolar = unidade_escolar;
+	public void setUnidadeEscolar(UnidadeEscolar unidadeEscolar) {
+		this.unidadeEscolar = unidadeEscolar;
 	}
 
 	public String getNome() {
@@ -74,12 +103,12 @@ public class Aluno {
 		this.senha = senha;
 	}
 
-	public String getUrl_foto_perfil() {
-		return url_foto_perfil;
+	public String getUrlFoto() {
+		return urlFoto;
 	}
 
-	public void setUrl_foto_perfil(String url_foto_perfil) {
-		this.url_foto_perfil = url_foto_perfil;
+	public void setUrlFoto_perfil(String urlFoto) {
+		this.urlFoto = urlFoto;
 	}
 
 	public Boolean getAtivo() {

@@ -1,35 +1,92 @@
 package br.com.senaisp.bauru.projeto_integrador.models;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 
+import br.com.senaisp.bauru.projeto_integrador.models.enums.EstadoItem;
+import br.com.senaisp.bauru.projeto_integrador.models.enums.StatusItem;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "item")
 public class Item {
 
-	private int item_id;
-	//id categoria
-	//id aluno
+	@Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long id;
+	
+	@ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "categoria_id", nullable = false)
+    private Categoria categoria;
+	
+	@ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "aluno_id", nullable = false)
+	private Aluno aluno;
+	
+	@Column(nullable = false)
 	private String nome;
+	
 	private String descricao;
-	private String status_item;
-	private LocalDateTime data_cadastro;
-	private String estado_item;
+	
+	@Enumerated(EnumType.STRING)
+	@Column(name = "status_item")
+	private StatusItem statusItem;
+	
+	@Column(name = "data_cadastro", nullable = false)
+	private LocalDate dataCadastro;
+	
+	@Enumerated(EnumType.STRING)
+	@Column(name = "estado_item")
+	private EstadoItem estadoItem;
+	
+	public Item() {
+		
+	}
 	
 	//constructor
-	public Item(int item_id, String nome, String descricao, String status_item, 
-			LocalDateTime data_cadastro, String estado_item) {
-		this.item_id = item_id;
-		this.nome = nome;
-		this.descricao = descricao;
-		this.status_item = status_item;
-		this.data_cadastro = data_cadastro;
-		this.estado_item = estado_item;
+	//não foi atualizado aqui, o tipos dos objetos
+//	public Item(Long item_id, Long idCategoria, Long idAluno, String nome, String descricao, StatusItem status_item, 
+//			LocalDate dataCadastro, String estado_item) {
+//		this.item_id = item_id;
+//		this.idCategoria = idCategoria;
+//		this.idAluno = idAluno;
+//		this.nome = nome;
+//		this.descricao = descricao;
+//		this.status_item = status_item;
+//		this.dataCadastro = dataCadastro;
+//		this.estado_item = estado_item;
+//	}
+
+	public Long getId() {
+		return id;
 	}
 
-	public int getItem_id() {
-		return item_id;
+	public void setId(Long id) {
+		this.id = id;
 	}
 
-	public void setItem_id(int item_id) {
-		this.item_id = item_id;
+	public Categoria getCategoria() {
+		return categoria;
+	}
+	public void setCategoria(Categoria categoria) {
+		this.categoria = categoria;
+	}
+
+	public Aluno getAluno() {
+		return aluno;
+	}
+
+	public void setAluno(Aluno aluno) {
+		this.aluno = aluno;
 	}
 
 	public String getNome() {
@@ -48,27 +105,27 @@ public class Item {
 		this.descricao = descricao;
 	}
 
-	public String getStatus_item() {
-		return status_item;
+	public StatusItem getStatus_item() {
+		return statusItem;
 	}
 
-	public void setStatus_item(String status_item) {
-		this.status_item = status_item;
+	public void setStatus_item(StatusItem statusItem) {
+		this.statusItem = statusItem;
 	}
 
-	public LocalDateTime getData_cadastro() {
-		return data_cadastro;
+	public LocalDate getDataCadastro() {
+		return dataCadastro;
 	}
 
-	public void setData_cadastro(LocalDateTime data_cadastro) {
-		this.data_cadastro = data_cadastro;
+	public void setDataCadastro(LocalDate dataCadastro) {
+		this.dataCadastro = dataCadastro;
 	}
 
-	public String getEstado_item() {
-		return estado_item;
+	public EstadoItem getEstado_item() {
+		return estadoItem;
 	}
 
-	public void setEstado_item(String estado_item) {
-		this.estado_item = estado_item;
+	public void setEstado_item(EstadoItem estadoItem) {
+		this.estadoItem = estadoItem;
 	}
 }
