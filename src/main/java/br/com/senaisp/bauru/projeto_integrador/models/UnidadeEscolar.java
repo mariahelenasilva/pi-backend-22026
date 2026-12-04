@@ -26,4 +26,53 @@ public class UnidadeEscolar {
 	
 	@Column(nullable = false)
 	private Boolean ativa;
+	
+	public UnidadeEscolar() {}
+    
+    public UnidadeEscolar(String cidade, Long identificador, String nomeUnidade, Boolean ativa) {
+    	this.cidade = cidade;
+        this.identificador = identificador;
+        this.nomeUnidade = nomeUnidade;
+        this.ativa = ativa;
+    }
+
+	public Long getId() {
+		return id;
+	}
+
+	public void setId(Long id) {
+		this.id = id;
+	}
+
+	public String getCidade() {
+		return cidade;
+	}
+
+	public void setCidade(String cidade) {
+		this.cidade = cidade;
+	}
+
+	public Long getIdentificador() {
+		return identificador;
+	}
+
+	public void setIdentificador(Long identificador) {
+		this.identificador = identificador;
+	}
+
+	public String getNomeUnidade() {
+		return nomeUnidade;
+	}
+
+	public void setNomeUnidade(String nomeUnidade) {
+		this.nomeUnidade = nomeUnidade;
+	}
+
+	public Boolean getAtiva() {
+		return ativa;
+	}
+
+	public void setAtiva(Boolean ativa) {
+		this.ativa = ativa;
+	}
 }

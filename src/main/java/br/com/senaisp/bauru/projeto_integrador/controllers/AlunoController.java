@@ -16,11 +16,11 @@ import br.com.senaisp.bauru.projeto_integrador.services.AlunoService;
 @RequestMapping("/alunos")
 public class AlunoController {
 	
-	private AlunoService service;
-	
-	public AlunoController(AlunoService serv) {
-		service = serv;
-	}
+//	private AlunoService service;
+//	
+//	public AlunoController(AlunoService serv) {
+//		service = serv;
+//	}
 
 //	@GetMapping("/{id}")
 //	public Aluno buscar() {
@@ -55,11 +55,11 @@ public class AlunoController {
 //
 //    }
     
-	@PostMapping
-	public ResponseEntity<Aluno> cadastrar(@RequestBody Aluno aluno) {
-
-	    service.salvar(aluno);
-
-	    return ResponseEntity.status(201).body(aluno);
-	}
+//	@PostMapping
+//	public ResponseEntity<Aluno> cadastrar(@RequestBody Aluno aluno) {
+//
+//	    service.salvar(aluno);
+//
+//	    return ResponseEntity.status(201).body(aluno);
+//	}
 }

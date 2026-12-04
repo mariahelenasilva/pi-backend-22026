@@ -13,13 +13,13 @@ public class AlunoService {
 //		this.dao = dao;
 //	}
 	
-	private final AlunoRepository repository;
-	
-    public AlunoService(AlunoRepository repository) {
-        this.repository = repository;
-    }
-    
-    public void salvar(Aluno aluno) {
-        repository.salvar(aluno);
-    }
+//	private final AlunoRepository repository;
+//	
+//    public AlunoService(AlunoRepository repository) {
+//        this.repository = repository;
+//    }
+//    
+//    public void salvar(Aluno aluno) {
+//        repository.salvar(aluno);
+//    }
 }
