@@ -1,0 +1,7 @@
+CREATE TABLE categorias
+(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+ 	categoria VARCHAR(50) NOT NULL,
+ 	descricao VARCHAR(100) NOT NULL,
+    ativa BOOLEAN NOT NULL
+);
