@@ -22,9 +22,10 @@ public class ImagemItem {
     @JoinColumn(name = "id_item", nullable = false)
     private Item item;
 	
-	@Column(name = "url_imagem")
+	@Column(name = "url_imagem", nullable = false, length = 100)
 	private String urlImagem;
 	
+	@Column(nullable = false)
 	private Long ordem;
 	
 	public ImagemItem() {}

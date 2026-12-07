@@ -15,13 +15,13 @@ public class UnidadeEscolar {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 	
-	@Column(nullable = false)
+	@Column(nullable = false, length = 100)
 	private String cidade;
 	
 	@Column(nullable = false)
 	private Long identificador;
 	
-	@Column(name = "nome_unidade", nullable = false)
+	@Column(name = "nome_unidade", nullable = false, length = 160)
 	private String nomeUnidade;
 	
 	@Column(nullable = false)

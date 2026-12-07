@@ -25,7 +25,7 @@ public class Mensagens {
     private Chat chat;
 	
 	@ManyToOne(fetch = FetchType.LAZY, optional = false)
-	@JoinColumn(name = "idchat", nullable = false)
+	@JoinColumn(name = "idaluno", nullable = false)
 	private Aluno aluno;
 	
 	@Column(nullable = false)

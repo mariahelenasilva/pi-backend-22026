@@ -2,6 +2,9 @@ package br.com.senaisp.bauru.projeto_integrador.models;
 
 import java.time.LocalDate;
 
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
+
 import br.com.senaisp.bauru.projeto_integrador.models.enums.StatusTroca;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -27,11 +30,12 @@ public class Troca {
     @JoinColumn(name = "idmatch", nullable = false)
     private Match match;
 	
-	@Column(name = "data_troca")
+	@Column(name = "data_troca", nullable = false)
 	private LocalDate dataTroca;
 	
 	@Enumerated(EnumType.STRING)
-	@Column(name = "status_troca")
+	@JdbcTypeCode(SqlTypes.VARCHAR)
+	@Column(name = "status_troca", nullable = false, length = 50)
 	private StatusTroca statusTroca;
 	
 	public Troca() {

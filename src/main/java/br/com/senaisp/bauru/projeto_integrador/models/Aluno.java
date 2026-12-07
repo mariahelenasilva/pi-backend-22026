@@ -22,19 +22,19 @@ public class Aluno {
     @JoinColumn(name = "idunidade_escolar", nullable = false)
 	private UnidadeEscolar unidadeEscolar;
 	
-	@Column(nullable = false)
+	@Column(nullable = false, length = 100)
 	private String nome;
 	
-	@Column(nullable = false)
+	@Column(nullable = false, length = 100)
 	private String usuario;
 	
-	@Column(nullable = false)
+	@Column(nullable = false, length = 100)
 	private String email;
 	
-	@Column(nullable = false)
+	@Column(name = "senha_hash", nullable = false)
 	private String senha;
 	
-	@Column(name = "url_foto")
+	@Column(name = "url_foto", length = 100)
 	private String urlFoto;
 	
 	@Column(nullable = false)
@@ -53,6 +53,7 @@ public class Aluno {
 		this.email = email;
 		this.senha = senha;
 		this.urlFoto = urlFoto;
+		this.ativo = ativo;
 	}
 
 	public Long getId() {

@@ -2,6 +2,9 @@ package br.com.senaisp.bauru.projeto_integrador.models;
 
 import java.time.LocalDate;
 
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
+
 import br.com.senaisp.bauru.projeto_integrador.models.enums.EstadoItem;
 import br.com.senaisp.bauru.projeto_integrador.models.enums.StatusItem;
 import jakarta.persistence.Column;
@@ -32,20 +35,23 @@ public class Item {
     @JoinColumn(name = "aluno_id", nullable = false)
 	private Aluno aluno;
 	
-	@Column(nullable = false)
+	@Column(nullable = false, length = 100)
 	private String nome;
 	
+	@Column(nullable = false)
 	private String descricao;
 	
 	@Enumerated(EnumType.STRING)
-	@Column(name = "status_item")
+	@JdbcTypeCode(SqlTypes.VARCHAR)
+	@Column(name = "status_item", nullable = false, length = 50)
 	private StatusItem statusItem;
 	
 	@Column(name = "data_cadastro", nullable = false)
 	private LocalDate dataCadastro;
 	
 	@Enumerated(EnumType.STRING)
-	@Column(name = "estado_item")
+	@JdbcTypeCode(SqlTypes.VARCHAR)
+	@Column(name = "estado_item", nullable = false, length = 50)
 	private EstadoItem estadoItem;
 	
 	public Item() {

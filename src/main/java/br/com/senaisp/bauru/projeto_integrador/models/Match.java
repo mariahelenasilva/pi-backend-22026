@@ -2,6 +2,9 @@ package br.com.senaisp.bauru.projeto_integrador.models;
 
 import java.time.LocalDate;
 
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
+
 import br.com.senaisp.bauru.projeto_integrador.models.enums.StatusMatch;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -16,7 +19,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "match")
+@Table(name = "matches")
 public class Match {
 
 	@Id
@@ -32,10 +35,11 @@ public class Match {
 	private Item itemD;
 	
 	@Enumerated(EnumType.STRING)
-	@Column(name = "status_match")
+	@JdbcTypeCode(SqlTypes.VARCHAR)
+	@Column(name = "status_match", nullable = false, length = 50)
     private StatusMatch statusMatch;
 	
-	@Column(name = "data_match")
+	@Column(name = "data_match", nullable = false)
 	private LocalDate dataMatch;
 	
 	public Match() {}
