@@ -1,65 +1,46 @@
 package br.com.senaisp.bauru.projeto_integrador.controllers;
 
-import java.util.List;
-
-import org.springframework.http.ResponseEntity;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-import br.com.senaisp.bauru.projeto_integrador.models.Aluno;
+import br.com.senaisp.bauru.projeto_integrador.dtos.AlunoDtos.Atualizacao;
+import br.com.senaisp.bauru.projeto_integrador.dtos.AlunoDtos.Cadastro;
+import br.com.senaisp.bauru.projeto_integrador.dtos.AlunoDtos.Resposta;
+import br.com.senaisp.bauru.projeto_integrador.security.SessaoAluno;
 import br.com.senaisp.bauru.projeto_integrador.services.AlunoService;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/alunos")
 public class AlunoController {
-	
-	private AlunoService service;
-	
-	public AlunoController(AlunoService serv) {
-		service = serv;
-	}
 
-//	@GetMapping("/{id}")
-//	public Aluno buscar() {
-//		return new Aluno(
-//				1, 
-//				"Maria Helena", 
-//				"mariahelena", 
-//				"maria.silva137@portalsesisp.org.br", 
-//				"123456"
-//			);
-//	}
-	
-//    @GetMapping
-//    public List<Aluno> listar() {
-//
-//        return List.of(
-//                new Aluno(
-//                		123, 
-//        				"Livia Pereira", 
-//        				"liviapereira", 
-//        				"livia.pereira@portalsesisp.org.br", 
-//        				"123456"
-//                ),
-//                new Aluno(
-//                		456, 
-//        				"Ana Clara Rodrigues", 
-//        				"anaclararodrigues", 
-//        				"ana.rodrigues@portalsesisp.org.br", 
-//        				"123456"
-//                )
-//        );
-//
-//    }
-    
-	@PostMapping
-	public ResponseEntity<Aluno> cadastrar(@RequestBody Aluno aluno) {
+    private final AlunoService alunos;
 
-	    service.salvar(aluno);
+    public AlunoController(AlunoService alunos) {
+        this.alunos = alunos;
+    }
 
-	    return ResponseEntity.status(201).body(aluno);
-	}
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public Resposta cadastrar(@Valid @RequestBody Cadastro dados) {
+        return alunos.cadastrar(dados);
+    }
+
+    @GetMapping("/me")
+    public Resposta perfil(@AuthenticationPrincipal Jwt jwt) {
+        return alunos.perfil(SessaoAluno.id(jwt));
+    }
+
+    @PatchMapping("/me")
+    public Resposta atualizar(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody Atualizacao dados) {
+        return alunos.atualizar(SessaoAluno.id(jwt), dados);
+    }
 }
