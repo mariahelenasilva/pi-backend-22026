@@ -8,6 +8,7 @@ import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.server.ResponseStatusException;
 
 @RestControllerAdvice
 public class ApiExceptionHandler {
@@ -25,6 +26,12 @@ public class ApiExceptionHandler {
       return ResponseEntity.status(401)
         .body(Map.of("erro", "Credenciais inválidas"));
     }
+    @ExceptionHandler(ResponseStatusException.class)
+    public ResponseEntity<Map<String, String>> tratarStatus(ResponseStatusException ex) {
+        String mensagem = ex.getReason() == null ? "Não foi possível concluir a operação" : ex.getReason();
+        return ResponseEntity.status(ex.getStatusCode()).headers(ex.getHeaders()).body(Map.of("erro", mensagem));
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Map<String, Object>> tratarValidacao(
             MethodArgumentNotValidException ex) {
@@ -49,4 +56,3 @@ public class ApiExceptionHandler {
         return ResponseEntity.badRequest().body(resposta);
     }    
 }
-
