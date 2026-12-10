@@ -1,5 +1,6 @@
 package br.com.senaisp.bauru.projeto_integrador.dtos;
 
+import br.com.senaisp.bauru.projeto_integrador.services.ArmazenamentoImagem;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -24,7 +25,7 @@ public final class AlunoDtos {
 
     public record Atualizacao(
         @Size(max = 100) @Pattern(regexp = "(?s).*\\S.*") String nome,
-        @Size(max = 100) @Pattern(regexp = "(?i)(https?://\\S+)?") String urlFoto
+        @Size(max = 100) @Pattern(regexp = ArmazenamentoImagem.REFERENCIA) String urlFoto
     ) {
     }
 
