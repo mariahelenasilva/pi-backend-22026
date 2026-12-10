@@ -36,7 +36,7 @@ public class SecurityConfig {
                 .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                 .requestMatchers(HttpMethod.POST, "/auth/login", "/alunos").permitAll()
                 .requestMatchers(HttpMethod.GET, "/categorias", "/categorias/{id:[0-9]+}",
-                    "/unidades-escolares", "/itens", "/itens/{id:[0-9]+}").permitAll()
+                    "/unidades-escolares", "/itens", "/itens/{id:[0-9]+}", "/imagens/{arquivo}").permitAll()
                 .requestMatchers("/categorias", "/categorias/**").hasRole("ADMIN")
                 .anyRequest().authenticated())
             .oauth2ResourceServer(oauth -> oauth.jwt(jwt -> jwt.jwtAuthenticationConverter(jwtConverter)))

@@ -25,11 +25,14 @@ public class AlunoService {
     private final AlunoRepository alunos;
     private final UnidadeEscolarService unidades;
     private final PasswordEncoder senhas;
+    private final ArmazenamentoImagem imagens;
 
-    public AlunoService(AlunoRepository alunos, UnidadeEscolarService unidades, PasswordEncoder senhas) {
+    public AlunoService(AlunoRepository alunos, UnidadeEscolarService unidades, PasswordEncoder senhas,
+        ArmazenamentoImagem imagens) {
         this.alunos = alunos;
         this.unidades = unidades;
         this.senhas = senhas;
+        this.imagens = imagens;
     }
 
     @Transactional
@@ -74,6 +77,7 @@ public class AlunoService {
             aluno.setNome(dados.nome().strip());
         }
         if (dados.urlFoto() != null) {
+            imagens.validarReferencia(dados.urlFoto(), id);
             aluno.setUrlFoto_perfil(dados.urlFoto().isBlank() ? null : dados.urlFoto());
         }
         return resposta(aluno);

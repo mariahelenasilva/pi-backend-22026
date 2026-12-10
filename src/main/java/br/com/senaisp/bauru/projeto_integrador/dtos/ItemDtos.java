@@ -4,6 +4,7 @@ import java.time.LocalDate;
 
 import br.com.senaisp.bauru.projeto_integrador.models.enums.EstadoItem;
 import br.com.senaisp.bauru.projeto_integrador.models.enums.StatusItem;
+import br.com.senaisp.bauru.projeto_integrador.services.ArmazenamentoImagem;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
@@ -20,7 +21,7 @@ public final class ItemDtos {
         @NotBlank @Size(max = 255) String descricao,
         @NotNull @Positive Long categoriaId,
         @NotNull EstadoItem estadoItem,
-        @Size(max = 100) @Pattern(regexp = "(?i)(https?://\\S+)?") String urlImagem
+        @Size(max = 100) @Pattern(regexp = ArmazenamentoImagem.REFERENCIA) String urlImagem
     ) {
     }
 

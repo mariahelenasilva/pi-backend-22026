@@ -28,13 +28,15 @@ public class ItemService {
     private final CategoriaRepository categorias;
     private final ImagemItemRepository imagens;
     private final AlunoService alunos;
+    private final ArmazenamentoImagem arquivoImagens;
 
     public ItemService(ItemRepository itens, CategoriaRepository categorias, ImagemItemRepository imagens,
-        AlunoService alunos) {
+        AlunoService alunos, ArmazenamentoImagem arquivoImagens) {
         this.itens = itens;
         this.categorias = categorias;
         this.imagens = imagens;
         this.alunos = alunos;
+        this.arquivoImagens = arquivoImagens;
     }
 
     @Transactional(readOnly = true)
@@ -64,6 +66,7 @@ public class ItemService {
     @Transactional
     public Resposta cadastrar(Long alunoId, Cadastro dados) {
         Aluno aluno = alunos.alunoAtivo(alunoId);
+        arquivoImagens.validarReferencia(dados.urlImagem(), alunoId);
         Categoria categoria = categorias.findById(dados.categoriaId())
             .filter(candidata -> Boolean.TRUE.equals(candidata.getAtiva()))
             .orElseThrow(() -> new RecursoNaoEncontradoException("Categoria não encontrada"));
